@@ -1,0 +1,38 @@
+{
+    "chat.tools.terminal.autoApprove": {
+        ".\\venv\\Scripts\\Activate.ps1": true,
+        "pip": true,
+        "npm install": true,
+        "uvicorn": true,
+        "npm run dev": true,
+        "import": true,
+        "try:": true,
+        "req": true,
+        "url": true,
+        "with": true,
+        "print(url,": true,
+        "except": true,
+        "e": true,
+        "PY": true,
+        "/^Set-Location 'c:\\\\Users\\\\kashi\\\\OneDrive\\\\Desktop\\\\lms\\\\backend' ; python -c \"import urllib\\.request, urllib\\.error, json; urls=\\['http://127\\.0\\.0\\.1:8000/api/health','http://127\\.0\\.0\\.1:8000/api/auth/signup'\\];\nfor url in urls:\n    try:\n        if url\\.endswith\\('/signup'\\):\n            data=json\\.dumps\\(\\{'name':'Test User','email':'testuser@example\\.com','password':'Password123','role':'student'\\}\\)\\.encode\\('utf-8'\\);\n            req=urllib\\.request\\.Request\\(url,data=data,headers=\\{'Content-Type':'application/json'\\}\\)\n        else:\n            req=urllib\\.request\\.Request\\(url\\)\n        with urllib\\.request\\.urlopen\\(req, timeout=10\\) as res:\n            print\\(url,'->',res\\.status,res\\.read\\(\\)\\.decode\\('utf-8'\\)\\)\n    except urllib\\.error\\.HTTPError as e:\n        print\\(url,'HTTP',e\\.code,e\\.read\\(\\)\\.decode\\('utf-8'\\)\\)\n    except Exception as e:\n        print\\(url,'ERROR',repr\\(e\\)\\)\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^cd /d C:\\\\Users\\\\kashi\\\\OneDrive\\\\Desktop\\\\lms\\\\backend ; python -c \"import urllib\\.request,urllib\\.error,json; urls=\\['http://127\\.0\\.0\\.1:8000/api/health','http://127\\.0\\.0\\.1:8000/api/auth/signup'\\];\nfor url in urls:\n    try:\n        if url\\.endswith\\('/signup'\\):\n            data=json\\.dumps\\(\\{'name':'Test User','email':'testuser@example\\.com','password':'Password123','role':'student'\\}\\)\\.encode\\('utf-8'\\);\n            req=urllib\\.request\\.Request\\(url,data=data,headers=\\{'Content-Type':'application/json'\\}\\)\n        else:\n            req=urllib\\.request\\.Request\\(url\\)\n        with urllib\\.request\\.urlopen\\(req, timeout=10\\) as res:\n            print\\(url, '->', res\\.status, res\\.read\\(\\)\\.decode\\('utf-8'\\)\\)\n    except urllib\\.error\\.HTTPError as e:\n        print\\(url, 'HTTP', e\\.code, e\\.read\\(\\)\\.decode\\('utf-8'\\)\\)\n    except Exception as e:\n        print\\(url, 'ERROR', repr\\(e\\)\\)\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        "/^Set-Location 'c:\\\\Users\\\\kashi\\\\OneDrive\\\\Desktop\\\\lms\\\\backend' ; python -c \"import sys; sys\\.path\\.insert\\(0,'\\.'\\); from app\\.routers\\.auth import signup; from app\\.schemas import UserCreate; u=UserCreate\\(name='Test User', email='testuser@example\\.com', password='Password123', role='student'\\); print\\(signup\\(u\\)\\)\"$/": {
+            "approve": true,
+            "matchCommandLine": true
+        },
+        ".\\venv\\Scripts\\python.exe": true,
+        "git remote": true,
+        "gh": true,
+        "git init": true,
+        "git checkout": true,
+        "git add": true,
+        "git commit": true,
+        "git config": true
+    }
+}

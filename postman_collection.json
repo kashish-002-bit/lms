@@ -1,0 +1,76 @@
+{
+  "info": {
+    "name": "University LMS API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Collection for University LMS backend endpoints."
+  },
+  "item": [
+    {
+      "name": "Auth - Signup",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"New Student\",\n  \"email\": \"student2@university.edu\",\n  \"password\": \"student123\",\n  \"role\": \"student\"\n}"
+        },
+        "url": { "raw": "http://localhost:8000/api/auth/signup", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "auth", "signup"] }
+      }
+    },
+    {
+      "name": "Auth - Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/x-www-form-urlencoded" }],
+        "body": {
+          "mode": "urlencoded",
+          "urlencoded": [
+            { "key": "username", "value": "student@university.edu", "type": "text" },
+            { "key": "password", "value": "student123", "type": "text" }
+          ]
+        },
+        "url": { "raw": "http://localhost:8000/api/auth/login", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "auth", "login"] }
+      }
+    },
+    {
+      "name": "Student Dashboard",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "http://localhost:8000/api/dashboard/student", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "dashboard", "student"] }
+      }
+    },
+    {
+      "name": "Faculty Dashboard",
+      "request": {
+        "method": "GET",
+        "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+        "url": { "raw": "http://localhost:8000/api/dashboard/faculty", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "dashboard", "faculty"] }
+      }
+    },
+    {
+      "name": "Create Assignment",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"title\": \"Graph Algorithms Assignment\",\n  \"description\": \"Solve vertex traversal problems.\",\n  \"subject\": \"Algorithms\",\n  \"deadline\": \"2026-06-15T23:59:00\",\n  \"total_marks\": 100\n}"
+        },
+        "url": { "raw": "http://localhost:8000/api/assignments/create", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "assignments", "create"] }
+      }
+    },
+    {
+      "name": "Topic Graph Recommendation",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }, { "key": "Authorization", "value": "Bearer {{token}}" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"topics\": [\"Graphs\", \"BFS\", \"DFS\", \"Greedy\"],\n  \"dependencies\": [[\"Graphs\", \"BFS\"], [\"BFS\", \"DFS\"], [\"Greedy\", \"Graphs\"]]\n}"
+        },
+        "url": { "raw": "http://localhost:8000/api/ai/recommend", "protocol": "http", "host": ["localhost"], "port": "8000", "path": ["api", "ai", "recommend"] }
+      }
+    }
+  ]
+}
